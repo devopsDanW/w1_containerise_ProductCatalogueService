@@ -1,5 +1,5 @@
 # --- Stage 1: validator assets ---
-FROM nginx:1.26.2-alpine AS validator
+FROM nginx:1.26.2-alpine-slim AS validator
 
 COPY index.html /usr/share/nginx/html/index.html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
@@ -11,7 +11,7 @@ RUN test -s /usr/share/nginx/html/index.html
 
 
 # --- Stage 2: final image ---
-FROM nginx:1.26.2-alpine
+FROM nginx:1.26.2-alpine-slim
 
 COPY --from=validator /etc/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=validator /usr/share/nginx/html/index.html /usr/share/nginx/html/index.html
